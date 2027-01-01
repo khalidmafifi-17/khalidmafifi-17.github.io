@@ -10,12 +10,15 @@
   <meta property="og:description" content="Explore my showreel and selected work for Hempel, Talabat, Jetour, Asharq News and more.">
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="catalogue.js"></script>
-  <script defer src="portfolio.js"></script>
+  <link rel="preload" as="image" type="image/webp" href="stills/portrait-small.webp" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="stills/portrait-wide.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="catalogue.js?v=2"></script>
+  <script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs><filter id="talabat-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0.645 0 0 0 0.355 0.985 0 0 0 0.015 0 0 0 1 0"/></filter><filter id="forum-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.976 0 0 0 0.024 0.69 0 0 0 0.31 0.734 0 0 0 0.266 0 0 0 1 0"/></filter><filter id="bikerz-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.838 0 0 0 0.162 0.842 0 0 0 0.158 0.806 0 0 0 0.194 0 0 0 1 0"/></filter></defs>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8Q6 2 7.6 3L21 11Q22.6 12 21 13L7.6 21Q6 22 6 20.2Z"/></symbol>
  <symbol id="chevron" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
@@ -27,36 +30,10 @@
 <main>
   <section class="hero" id="top" aria-labelledby="hero-name">
     <div class="portrait" aria-hidden="true">
-      <svg class="headshot" viewBox="0 0 2524 1598" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <defs>
-          <filter id="feather" color-interpolation-filters="sRGB">
-            <feGaussianBlur stdDeviation="2.2"/>
-          </filter>
-          <mask id="portrait-frame" maskUnits="userSpaceOnUse" x="0" y="0" width="2524" height="1598">
-            <path filter="url(#feather)" fill="white" stroke="none" d="
-              M636 1610 Q639 1380 660 1210 C675 1065 723 942 778 905
-              Q833 862 1027 762 L1055 732 Q1068 681 1099 676
-              Q1074 630 1070 573 Q1059 563 1062 522
-              C1043 497 1026 432 1055 438 L1044 372
-              Q1026 320 1030 279 L1046 234 1074 191 1086 188 1095 166 1122 149
-              L1128 139 1150 134 1163 117 1185 113 1201 102 1230 103 1241 96
-              L1265 105 1294 111 1312 124 1334 129 1348 145 1378 153 1405 187
-              Q1447 243 1444 319 L1442 374 1439 434
-              C1459 424 1444 477 1426 504 Q1428 551 1415 574
-              Q1410 640 1370 710 Q1390 731 1397 759
-              Q1542 806 1623 855 Q1668 891 1693 1021
-              Q1754 1334 1771 1610Z"/>
-          </mask>
-          <linearGradient id="key-light" x1="987" x2="1440" y1="500" y2="470" gradientUnits="userSpaceOnUse">
-            <stop stop-opacity=".56"/><stop offset=".45" stop-opacity=".19"/>
-            <stop offset=".78" stop-opacity="0"/><stop offset="1" stop-opacity=".05"/>
-          </linearGradient>
-        </defs>
-        <g mask="url(#portrait-frame)">
-          <image href="stills/khalid-afifi.jpg" width="2524" height="1598"/>
-          <rect width="2524" height="1598" fill="url(#key-light)"/>
-        </g>
-      </svg>
+      <picture class="headshot" style="background-image:url(data:image/webp;base64,UklGRoABAABXRUJQVlA4IHQBAADwCQCdASpLADIAPrlQok2nJCMiJnQMAOAXCWkAAKwciA3lo9au9HoLq9eOwUYfaW6ih8e/KaiGx/5EokIn4sMslliRMe5AxYr9poLU3FBPg805dpGEvnMAAP74ozdK0ETjJ+we7yjozmHDNevdFuKS1koPsQywKQKs7ZIitHw5VL0MZRcpKYzQ8KatGZhXfalLX3dGDX0DOYLuTCQuJyqFGB3oOt1TBuSECnI3BME9G/n7hQ97ek00j7lCpJ+E9vz5QzTdTR5BezqnczIVNAEIOwTi/+XBok13hq1adHalThS3P+CLBEY6FSCkY3psLICAxGVyHjcL/0uljIdBnoXqf/14KAbyKtUTmG91i/B+JjbwP6LEL/3WnnF8wdYjE9mqEhDfuV92e1TmNvNNb2DHz0StGcaOSWImcmJ4woa1aEmLcBHGxvA4m8K2P1BXQdPfA/hz+vQuRgdchfFn7VMj/wzl4MtYCC14OAFMThjj8+vvAAA=)">
+        <source media="(max-width: 700px)" srcset="stills/portrait-small.webp">
+        <img src="stills/portrait-wide.webp" alt="" width="1536" height="1024" fetchpriority="high" loading="eager">
+      </picture>
     </div>
     <header class="wrap topbar">
       <a class="brand" href="#top" aria-label="Khalid Afifi"><svg aria-hidden="true"><use href="#logo"/></svg><span dir="ltr">Khalid Afifi</span></a>
@@ -98,13 +75,42 @@
     </div>
   </section>
 
+  <section id="showreel" aria-label="Showreel" data-label="الشوريل">
+    <div class="reel-stage">
+      <button class="film-wall" data-film="showreel" type="button" aria-haspopup="dialog" aria-label="Play 2024 showreel" data-label="شغّل شوريل ٢٠٢٤">
+        <span class="reel-grid" aria-hidden="true" dir="ltr">
+          <img loading="lazy" src="stills/meeting.webp" alt="">
+          <img loading="lazy" src="stills/colours.webp" alt="">
+          <img loading="lazy" src="stills/jetour.webp" alt="">
+          <img loading="lazy" src="stills/cinema.webp" alt="">
+          <span class="reel-centre">
+            <img loading="lazy" src="stills/pitlane.webp" alt="">
+            <video loop muted playsinline preload="none" data-loop="stills/sequence.mp4"></video>
+          </span>
+          <img loading="lazy" src="stills/carbony.webp" alt="">
+          <img loading="lazy" src="stills/elsewedy.webp" alt="">
+          <img loading="lazy" src="stills/red-sea.webp" alt="">
+          <img loading="lazy" src="stills/track.webp" alt="">
+        </span>
+        <span class="wall-heading" aria-hidden="true"><span data-ar="شاهد">Show</span><span class="circle"><svg><use href="#play"/></svg></span><span data-ar="الشوريل">reel</span></span>
+        <span class="wall-info"><span data-ar="شوريل ٢٠٢٤">2024 Showreel</span><span dir="ltr">01:45</span></span>
+      </button>
+    </div>
+  </section>
+
   <section class="paper" id="clients" aria-labelledby="clients-title">
     <div class="wrap client-strip">
       <div class="logo-head">
         <h2 id="clients-title" class="eyebrow" data-ar="عملاء وقنوات وفعاليات">Clients, channels &amp; events</h2>
-        <span data-ar="اختار الشعار عشان تشوف الأعمال">Select a logo to see the work</span>
+        <div class="logo-tools">
+          <span data-ar="اختار الشعار عشان تشوف الأعمال">Select a logo to see the work</span>
+          <button type="button" class="logo-pause circle" aria-label="Pause logos" aria-pressed="false" aria-controls="client-logos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19" stroke-width="3.2"/></svg>
+            <svg aria-hidden="true"><use href="#play"/></svg>
+          </button>
+        </div>
       </div>
-      <div class="clients-grid"></div>
+      <div class="clients-grid" id="client-logos" dir="ltr"></div>
     </div>
   </section>
   <section class="paper" id="work" aria-labelledby="work-title">
@@ -118,7 +124,9 @@
     </div>
     <div class="filters" aria-label="Project categories" data-label="تصنيفات المشاريع" role="group"></div>
     <div class="client-filter" hidden>
+     <button type="button" class="parent-company" data-client-link="rotana" aria-controls="gallery" data-ar="مجموعة روتانا الإعلامية" hidden>Rotana Media Group</button>
      <button type="button" class="reset-client"><span></span><svg aria-hidden="true"><use href="#cross"/></svg></button>
+     <div class="channel-links" hidden></div>
      <a href="#clients" data-ar="كل الشعارات">All logos</a>
     </div>
     <div id="gallery"></div>
@@ -131,20 +139,19 @@
    <div class="about-grid">
     <div>
       <h2 class="eyebrow" id="about-title" data-ar="عني">About me</h2>
-      <p class="bio"><span data-ar="أكتر لحظة بحبّها في أي حوار هي الثانية اللي بعد الإجابة.">My favourite part of an interview is the second after the answer.</span> <span class="dim" data-ar="سكتة، نظرة، أو ضحكة ما كانتش في السكريبت.">A pause, a glance, a laugh that wasn’t in the script.</span></p>
+      <p class="bio"><span data-ar="١٠ ثواني لإعلان طلبات. ١٢ حلقة للشرق للأخبار.">Ten seconds for a Talabat ad. Twelve episodes for Asharq News.</span> <span class="dim" data-ar="كل حكاية ليها إيقاع، وشغلي إني ألاقيه.">Every story has a rhythm. My job is to find it.</span></p>
+      <div class="bio-credits">
+        <button type="button" data-film="meeting" aria-haspopup="dialog"><span data-ar="نقطة لقاء">Nuqtat Liqaa</span><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button type="button" data-film="talabat" aria-haspopup="dialog"><span data-ar="طلبات × إكسبو دبي">Talabat × Expo Dubai</span><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
     </div>
     <div class="aside-copy">
-      <p data-ar="أنا خالد محمد عفيفي، مونتير ومصمم موشن جرافيك من القاهرة الجديدة. بقالي أكتر من ٨ سنين بختار إمتى أسيب اللقطة تاخد وقتها وإمتى أنقل عين المشاهد لمكان تاني.">I’m Khalid Mohamed Afifi, an editor and motion designer based in New Cairo. For more than eight years, I’ve been deciding when to hold a shot and when to let the next one in.</p>
-      <p data-ar="في بودكاست لروتانا أو LBC، ممكن أروح للكاميرا اللي على الشخص اللي بيسمع. وفي تغطية لكأس العرب، هتلاقيني بدوّر في المدرجات على أول وش فهم إن الكورة دخلت.">On a multi-camera show for Rotana or LBC, I might cut to the person listening. At the FIFA Arab Cup, I’m looking for the first face in the stands that knows the ball is in.</p>
-      <a class="pill" href="Khalid-Afifi-CV.pdf" download><span data-ar="تحميل السيرة الذاتية">Download CV</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+      <p data-ar="أنا خالد محمد عفيفي، مونتير ومصمم موشن جرافيك وقائد فريق فيديو في القاهرة الجديدة. بقالي أكتر من ٨ سنين بشتغل بين غرف الأخبار والإعلانات والوثائقيات. في «العربية» اشتغلت على تقارير الأخبار، وفي «نقطة لقاء» حكيت قصص ناس استقروا في السعودية. وفي مجموعة روتانا الإعلامية، اشتغلت على مونتاج برامج وبودكاست بأكتر من كاميرا، وعملت تنويهات لقناتَي LBC وروتانا خليجية.">I’m Khalid Mohamed Afifi, a video lead, editor and motion designer based in New Cairo. In more than eight years of editing, I’ve cut news for Al Arabiya and told the stories of people making a home in Saudi Arabia on Nuqtat Liqaa. At Rotana Media Group, I edited multi-camera shows and podcasts and cut promos for LBC and Rotana Khalejia.</p>
+      <p data-ar="في إعلان طلبات لإكسبو دبي، حرّكت إيد روبوت بتحاول تمسك برجر. وفي فيديوهات التوعية لباير، كل تفصيلة طبية لازم تكون واضحة ودقيقة. واشتغلت على تغطيات كأس العالم للأندية وكأس العرب وموسم الرياض.">For Talabat, I animated a robotic hand chasing a burger at Expo Dubai. For Bayer, I turned complex medical information into clear, carefully timed visuals. I’ve also edited coverage of the FIFA Club World Cup, the FIFA Arab Cup and Riyadh Season.</p>
+      <p data-ar="وفي باير وليجندز، نقلت خبرتي في المونتاج لإدارة الإنتاج الرقمي. طوّرت طريقة تنظيم ومشاركة الملفات عشان كل واحد في الفريق يقدر يكمّل من آخر نسخة.">Behind the scenes at Bayer and Legends, I’ve helped teams organise and share production files so the next editor can pick up where the last one left off.</p>
+      <a class="pill" href="Khalid-Afifi-CV.pdf?v=2" download><span data-ar="تحميل السيرة الذاتية">Download CV</span><svg aria-hidden="true"><use href="#download"/></svg></a>
     </div>
    </div>
-   <button class="film-strip" data-film="showreel" aria-haspopup="dialog">
-    <img loading="lazy" src="stills/pitlane.webp" alt="">
-    <span class="strip-top"><span data-ar="شوريل ٢٠٢٤">2024 Showreel</span><span dir="ltr">01:45</span></span>
-    <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
-    <span class="strip-bottom" data-ar="شاهد الشوريل">Play reel</span>
-   </button>
   </section>
 
   <section class="paper" id="experience" aria-labelledby="exp-title">

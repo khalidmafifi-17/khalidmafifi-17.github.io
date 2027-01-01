@@ -9,6 +9,8 @@ const categories = {
   events:['Events & sport','فعاليات ورياضة'],
   social:['Social','سوشيال ميديا']
 };
+const rotanaGroup = ['rotana','Rotana Media Group','مجموعة روتانا الإعلامية'];
+const rotanaChannels = ['lbc','khalijia'];
 const clients = [
  ['elsewedy','Elsewedy Polymers','السويدي للبوليمرات',122,55],
  ['hempel','Hempel Paints','دهانات همبل',145,46],
@@ -20,13 +22,13 @@ const clients = [
  ['meeting','Nuqtat Liqaa','نقطة لقاء',126,49],
  ['alarabiya','Al Arabiya','العربية',85,56],
  ['cup','FIFA Arab Cup Qatar 2025','كأس العرب قطر ٢٠٢٥',56,77],
- ['lbc','LBC','إل بي سي',97,48],
+ ['lbc','LBC','LBC',97,48],
  ['arabnews','Arab News','عرب نيوز',151,40],
  ['bikerz','Bikerz','بايكرز',124,42],
  ['wifaq','Wifaq','وفاق',90,67],
  ['whitelens','Whitelens Academy','أكاديمية وايتلنز',154,52],
  ['cotton','Egyptian Cotton','القطن المصري',94,72],
- ['rotana','Rotana','روتانا',66,70],
+ ['khalijia','Rotana Khalejia','روتانا خليجية',66,70,'rotana'],
  ['forum','Saudi Media Forum','المنتدى السعودي للإعلام',162,52]
 ];
 const links = {talal:'https://x.com/AsharqNewsKSA/status/1621532717555802112'};
@@ -107,7 +109,7 @@ const baseProjects = [
  'فيلم عن الشغل اللي ورا ملمس القطن المصري.|ربطت تفاصيل النسيج بحركة الماكينات على خط الإنتاج.','brand','cotton'],
  ['lbc','00:09','LBC · Ramadan','LBC · رمضان','TV promos','تنويهات',
  'Two spots for LBC’s Ramadan line-up.|I animated the cast in before each time slot.',
- 'تنويهين لمسلسلي «شباب امرأة» و«السبع» على LBC.|حرّكت الشخصيات جوه الكادر قبل ظهور مواعيد العرض.','motion','lbc'],
+ 'تنويهين لمسلسلي «شباب امرأة» و«السبع» على LBC.|حرّكت الشخصيات جوه الكادر قبل ظهور مواعيد العرض.','motion','lbc rotana'],
  ['drape','00:26','Drape','دريب','Fashion teaser','تشويق للأزياء',
  'A fashion teaser in flashes of fabric and skin.|I held back the full look until the final title.',
  'تيزر أزياء يبدأ بتفاصيل العين وحركة القماش.|اعتمدت على اللقطات الخاطفة لحد ظهور «قريبًا».','social',''],
@@ -131,7 +133,7 @@ const baseProjects = [
  'الكويت من لمّة العيلة لأضواء المدينة بالليل.|ربطت المشاهد ببعض من خلال ألوان العلم الكويتي.','brand','hempel'],
  ['khalijia','00:09','Rotana Khalejia','روتانا خليجية','Drama promo','تنويه درامي',
  'A Ramadan teaser for the drama Darb Al Dahab.|I brought the portrait forward as the lanterns lit up.',
- 'تنويه رمضاني لمسلسل «درب الذهب» على خليجية.|قدّمت صورة البطلة مع إضاءة الفوانيس وظهور العنوان.','motion','rotana'],
+ 'تنويه رمضاني لمسلسل «درب الذهب» على روتانا خليجية.|قدّمت صورة البطلة مع إضاءة الفوانيس وظهور العنوان.','motion','khalijia rotana'],
  ['katara','00:43','Katara Club','نادي كتارا','Social film','فيديو قصير',
  'Inside a facial treatment at Katara Club.|I cut from the specialist to her hands at work.',
  'أخصائية بتقدّم تجربة العناية بالبشرة في نادي كتارا.|وزّعت تفاصيل الجلسة بين لقطات حديثها للكاميرا.','social',''],

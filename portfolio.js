@@ -38,9 +38,9 @@ const jobs = [
  ['Bayer Pharma','Digital Transformation Officer & Senior Video Editor · 2022–2024','مسؤول التحول الرقمي ومونتير أول · ٢٠٢٢–٢٠٢٤',
   'I produced corporate films and medical awareness campaigns under pharmaceutical review standards and helped teams organise their digital assets and production workflows.',
   'أنتجت أفلامًا مؤسسية وحملات توعية طبية تراعي معايير قطاع الأدوية، وطوّرت طرق إدارة الملفات الرقمية وإنتاج المحتوى.'],
- ['Rotana & LBC','Senior Video Editor · Broadcast & podcasts','مونتير أول · برامج وبودكاست',
-  'I edited two- and three-camera productions including Yalla Nehki and Brnamg 3adi, handling sound sync, colour and motion graphics.',
-  'توليت مونتاج برامج مصوّرة بكاميرتين وثلاث كاميرات، منها «يلا نحكي» و«برنامج عادي»، مع مزامنة الصوت وتصحيح الألوان والموشن جرافيك.'],
+ [rotanaGroup[1],'Senior Video Editor · Broadcast & podcasts','مونتير أول · برامج وبودكاست',
+  'I edited two- and three-camera shows and podcasts, including Yalla Nehki and Brnamg 3adi. I also created Ramadan promos for LBC and Rotana Khalejia, pairing each cast reveal with the show’s airtime.',
+  'تولّيت مونتاج برامج وبودكاست بكاميرتين وثلاث كاميرات، منها «يلا نحكي» و«برنامج عادي». وفي تنويهات رمضان على LBC وروتانا خليجية، صمّمت حركة ظهور أبطال كل مسلسل مع موعد عرضه.'],
  ['Asharq News','Video Editor · News & documentaries','مونتير · أخبار ووثائقيات',
   'Over two years at Asharq News, I edited news packages, documentaries and 12 episodes of Nuqtat Liqaa, a series about people who made Saudi Arabia their home.',
   'على مدار عامين في الشرق للأخبار، توليت مونتاج تقارير وأفلام وثائقية و١٢ حلقة من «نقطة لقاء» عن تجارب أشخاص من بلدان مختلفة في السعودية.'],
@@ -62,6 +62,12 @@ const playableFilms = projects.filter(f=>!links[f[0]]);
 const inView = film => client ? film[9].split(' ').includes(client) :
   category==='channel' ? channelKeys.has(film[0]) : category==='all'||film[8]===category;
 const t = (en,ar) => arabic ? ar : en;
+const clientById = new Map([rotanaGroup,...clients].map(c=>[c[0],c]));
+const clientName = id => clientById.get(id)[arabic ? 2 : 1];
+const groupName = () => clientName(rotanaGroup[0]);
+function clientLink(id,label=clientName(id)){
+  return '<button type="button" data-client-link="'+id+'" aria-controls="gallery">'+label+'</button>';
+}
 const title = film => film[arabic ? 3 : 2];
 const role = film => film[arabic ? 5 : 4];
 const icon = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -86,11 +92,36 @@ features.forEach((_,i)=>{
 $('.slider .prev').onclick=()=>feature(featured-1);
 $('.slider .next').onclick=()=>feature(featured+1);
 
+const motionSetting=matchMedia('(prefers-reduced-motion: reduce)');
+const logoPause=$('.logo-pause'), bands=$('.clients-grid');
+function syncLogoState(){
+  const paused=logoPause.getAttribute('aria-pressed')==='true';
+  bands.classList.toggle('stopped',paused);
+  const text=paused?t('Play logos','تشغيل حركة الشعارات'):t('Pause logos','إيقاف حركة الشعارات مؤقتًا');
+  logoPause.setAttribute('aria-label',text);
+  logoPause.title=text;
+}
+logoPause.onclick=()=>{
+  logoPause.setAttribute('aria-pressed',String(logoPause.getAttribute('aria-pressed')!=='true'));
+  syncLogoState();
+};
+function renderClients(){
+  function mark([id,en,ar,w,h,asset=id],copy){
+    const label=rotanaChannels.includes(id)?groupName()+' · '+t(en,ar):t(en,ar);
+    const attrs=copy?'class="logo-copy" tabindex="-1" aria-hidden="true"':'class="client" aria-controls="gallery"';
+    return '<button type="button" '+attrs+' title="'+label+'" data-client="'+id+'" style="--mark-width:'+w+'px;--mark-height:'+h+'px">'+
+      '<img decoding="async" loading="lazy" alt="'+(copy?'':label)+'" src="logos/'+asset+'.webp"></button>';
+  }
+  bands.innerHTML=[0,6,12].map(start=>{
+    const row=clients.slice(start,start+6);
+    return '<div class="logo-row"><div class="logo-track">'+row.map(c=>mark(c,false)).join('')+
+      (motionSetting.matches?'':row.map(c=>mark(c,true)).join(''))+'</div></div>';
+  }).join('');
+  syncLogoState();
+}
 function filters(){
-  $('.clients-grid').innerHTML=clients.map(([id,en,ar,w,h])=>
-    '<button class="client" type="button" title="'+t(en,ar)+'" data-client="'+id+'" aria-controls="gallery">'+
-    '<img loading="lazy" alt="'+t(en,ar)+'" style="--mark-width:'+w+'px;--mark-height:'+h+'px" src="logos/'+id+'.webp"></button>'
-  ).join('');
+  renderClients();
+  $('.channel-links').innerHTML=rotanaChannels.map(id=>clientLink(id)).join('');
   $('.filters').innerHTML=Object.entries(categories).map(([key,copy])=>
     '<button type="button" data-category="'+key+'" aria-controls="gallery">'+t(...copy)+'</button>'
   ).join('');
@@ -98,19 +129,22 @@ function filters(){
 function showProjects(){
   stopPreview();
   const selection=projects.filter(inView);
-  const customer=clients.find(c=>c[0]===client);
+  const customer=clientById.get(client);
   const all=expanded||isList||category!=='all'||!!client;
   $('#gallery').classList.toggle('list',isList);
   $('.grid-view').setAttribute('aria-pressed',String(!isList));
   $('.list-view').setAttribute('aria-pressed',String(isList));
   $$('.project').forEach((card,i)=>card.hidden=!inView(projects[i]) || (!all && i>=firstPage));
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(!client && b.dataset.category===category)));
-  $$('.client').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.client===client)));
+  $$('.clients-grid [data-client]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.client===client)));
   $('.client-filter').hidden=!customer;
-  if(customer) $('.reset-client span').textContent=t(customer[1],customer[2]);
+  $('.parent-company').hidden=!rotanaChannels.includes(client);
+  $('.channel-links').hidden=client!==rotanaGroup[0];
+  if(customer) $('.reset-client span').textContent=clientName(client);
   $('#work-title sup').textContent='('+number(selection.length)+')';
   $('.more').hidden=isList||category!=='all'||!!client||selection.length<=firstPage;
   $('.more').setAttribute('aria-expanded',String(all));
+  queueMicrotask(refreshScenes);
   $('.more span').textContent=expanded?t('Show fewer projects','عرض أعمال أقل'):t('View all '+projects.length+' projects','عرض كل الأعمال ('+number(projects.length)+')');
 }
 function choose(categoryId='all',clientId=''){
@@ -119,13 +153,13 @@ function choose(categoryId='all',clientId=''){
   expanded=false;
   showProjects();
 }
-$('.clients-grid').onclick=e=>{
-  const logo=e.target.closest('.client');
-  if(!logo)return;
-  choose('all',logo.dataset.client);
+document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-client],[data-client-link]');
+  if(!link)return;
+  choose('all',link.dataset.client||link.dataset.clientLink);
   $('#work-title').focus({preventScroll:true});
   $('#work').scrollIntoView({block:'start'});
-};
+});
 $('.filters').onclick=e=>{
   const b=e.target.closest('button');
   if(b)choose(b.dataset.category);
@@ -172,10 +206,13 @@ function render(){
     card.addEventListener('pointerleave',stopPreview);
   });
   const opened=$$('.jobs details').map(d=>d.open);
-  $('.jobs').innerHTML=jobs.map((j,i)=>
-    '<details'+(opened[i]?' open':'')+'><summary><span class="num" dir="ltr">(0'+(i+1)+')</span><strong dir="ltr">'+j[0]+'</strong><span class="role">'+t(j[1],j[2])+'</span><span class="plus"></span></summary>'+
-    '<p>'+t(j[3],j[4])+'</p></details>'
-  ).join('');
+  $('.jobs').innerHTML=jobs.map((j,i)=>{
+    const group=j[0]===rotanaGroup[1];
+    const employer=group ? groupName()+'<small>'+rotanaChannels.map(id=>'<bdi>'+clientName(id)+'</bdi>').join(' · ')+'</small>' : j[0];
+    const work=group ? '<br>'+clientLink(rotanaGroup[0],t('Explore Rotana projects','شوف أعمال روتانا')+icon('arrow')) : '';
+    return '<details'+(opened[i]?' open':'')+'><summary><span class="num" dir="ltr">(0'+(i+1)+')</span><strong dir="auto">'+employer+'</strong><span class="role">'+t(j[1],j[2])+'</span><span class="plus"></span></summary>'+
+      '<p>'+t(j[3],j[4])+work+'</p></details>';
+  }).join('');
   feature(featured);
   showProjects();
 }
@@ -300,7 +337,7 @@ function play(index){
   current=(index+films.length)%films.length;
   const film=films[current],options=cuts[film[0]]||[];
   $('#film-title').textContent=title(film);
-  $('.film-role').textContent=role(film);
+  $('.film-role').textContent=film[9]?.split(' ').includes(rotanaGroup[0])?groupName()+' · '+role(film):role(film);
   $('.film-info').innerHTML=brief(film);
   $('.versions').hidden=!options.length;
   $('.versions span').textContent=film[0]==='meeting'?t('Episode','الحلقة'):t('Version','النسخة');
@@ -322,7 +359,95 @@ $('#player .prev').onclick=()=>play(current-1);
 $('#player .close').onclick=()=>player.close();
 player.addEventListener('click',e=>{ if(e.target===player) player.close() });
 player.addEventListener('close',()=>{if(!player.open)stopFilm()});
+// Let the browser handle scrolling. Only the framing follows the scroll position.
+const hero=$('.hero'), sequence=$('#showreel'), reelStage=$('.reel-stage');
+const loop=$('.reel-centre video'), wall=$('.film-wall');
+const clamp01=n=>Math.max(0,Math.min(n,1));
+let raf=0, lastTick=0, currentScroll=scrollY, heroHeight, reelStart, journey;
+const lite=!!navigator.connection?.saveData;
+let onScreen=false;
+function syncLoop(){
+  const show=onScreen&&!motionSetting.matches&&!lite&&!document.hidden&&!player.open&&!nav.open;
+  if(!show){loop.pause();return}
+  if(!loop.hasAttribute('src'))loop.src=loop.dataset.loop;
+  loop.muted=true;
+  loop.play().catch(()=>{});
+}
+loop.addEventListener('playing',()=>loop.classList.add('ready'));
+loop.addEventListener('error',()=>loop.classList.remove('ready'));
+const loopObserver=new IntersectionObserver(([entry])=>{
+  onScreen=entry.isIntersecting;
+  syncLoop();
+},{threshold:0.02});
+loopObserver.observe(reelStage);
+document.addEventListener('visibilitychange',syncLoop);
+const modalObserver=new MutationObserver(syncLoop);
+for(const modal of [player,nav])modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
+function paintFrame(){
+  const progress=clamp01(currentScroll/heroHeight);
+  hero.style.setProperty('--exit',progress.toFixed(4));
+  const p=clamp01((currentScroll-reelStart)/journey);
+  const ease=p*p*(3-2*p);
+  wall.style.setProperty('--zoom',(3.08-2.08*ease).toFixed(4));
+  wall.style.setProperty('--title-scale',(1-.67*ease).toFixed(4));
+  wall.style.setProperty('--veil',(.46-.34*ease).toFixed(3));
+}
+function animateScroll(now){
+  const dt=Math.min(64,now-lastTick||16);
+  lastTick=now;
+  const distance=scrollY-currentScroll;
+  const settled=Math.abs(distance)<.45;
+  currentScroll=settled?scrollY:currentScroll+distance*(1-Math.exp(-dt/85));
+  paintFrame();
+  raf=settled?0:requestAnimationFrame(animateScroll);
+}
+function scrollUpdate(){
+  if(motionSetting.matches||raf||(scrollY>reelStart+journey&&currentScroll>=reelStart+journey))return;
+  lastTick=performance.now();
+  raf=requestAnimationFrame(animateScroll);
+}
+function measureScenes(){
+  cancelAnimationFrame(raf);raf=0;
+  heroHeight=hero.offsetHeight;
+  reelStart=sequence.getBoundingClientRect().top+scrollY;
+  journey=Math.max(1,sequence.offsetHeight-reelStage.offsetHeight);
+  currentScroll=scrollY;
+  paintFrame();
+}
+const enterObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    entry.target.classList.remove('waiting');
+    enterObserver.unobserve(entry.target);
+  }
+},{rootMargin:'0px 0px -4% 0px',threshold:0});
+function refreshScenes(){
+  const targets=$$('.logo-head, .section-top, .project, .about-grid > div, #exp-title, .jobs details, .toolkit > div, #contact h2');
+  for(const el of targets){
+    if(el.hidden||motionSetting.matches||el.closest('.list')){
+      el.classList.remove('waiting');
+      enterObserver.unobserve(el);
+      continue;
+    }
+    if(el.hasAttribute('data-reveal'))continue;
+    el.dataset.reveal='';
+    if(el.getBoundingClientRect().top<=innerHeight*.95)continue;
+    el.classList.add('waiting');
+    enterObserver.observe(el);
+  }
+}
+addEventListener('scroll',scrollUpdate,{passive:true});
+addEventListener('resize',measureScenes,{passive:true});
+addEventListener('pageshow',measureScenes);
+motionSetting.addEventListener('change',()=>{
+  renderClients();showProjects();measureScenes();syncLoop();
+});
+document.addEventListener('focusin',e=>e.target.closest('.waiting')?.classList.remove('waiting'));
+measureScenes();
+
 $('#year').textContent=new Date().getFullYear();
 render();
-if(new URLSearchParams(location.search).get('view')==='youtube')choose('channel');
+const initialView=new URLSearchParams(location.search).get('view');
+if(initialView==='youtube')choose('channel');
+else if(clientById.has(initialView))choose('all',initialView);
 
