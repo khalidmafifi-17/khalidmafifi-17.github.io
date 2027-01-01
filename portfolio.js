@@ -110,7 +110,7 @@ function renderClients(){
     const label=rotanaChannels.includes(id)?groupName()+' · '+t(en,ar):t(en,ar);
     const attrs=copy?'class="logo-copy" tabindex="-1" aria-hidden="true"':'class="client" aria-controls="gallery"';
     return '<button type="button" '+attrs+' title="'+label+'" data-client="'+id+'" style="--mark-width:'+w+'px;--mark-height:'+h+'px">'+
-      '<img decoding="async" loading="lazy" alt="'+(copy?'':label)+'" src="logos/'+asset+'.webp"></button>';
+      '<img decoding="async" loading="lazy" alt="'+(copy?'':label)+'" src="logos/'+asset+'.png"></button>';
   }
   bands.innerHTML=[0,6,12].map(start=>{
     const row=clients.slice(start,start+6);

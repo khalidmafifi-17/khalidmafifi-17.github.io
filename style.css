@@ -580,7 +580,7 @@ video{width:100%;display:block;height:min(68vh,52vw,665px);background:#000;objec
 .logo-pause{width:35px;height:35px;color:#252525;border-color:#27272754;font-size:12px}
 .logo-pause:hover{background:#141414;color:white}
 .logo-pause[aria-pressed=false] svg+svg,.logo-pause[aria-pressed=true] svg:first-child{display:none}
-.clients-grid{display:grid;gap:clamp(15px,2.1vw,38px);mix-blend-mode:multiply}
+.clients-grid{display:grid;gap:clamp(15px,2.1vw,38px)}
 .logo-row{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 .logo-track{display:grid;width:max(200%,1752px);grid-template-columns:repeat(12,minmax(0,1fr));animation:parade 56s linear infinite reverse;animation-delay:-2s}
 .logo-row:nth-child(2) .logo-track{animation-direction:normal;animation-duration:62s;animation-delay:-6s}
@@ -588,18 +588,11 @@ video{width:100%;display:block;height:min(68vh,52vw,665px);background:#000;objec
 @keyframes parade{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .logo-track button{min-width:0;display:grid;place-items:center;min-height:96px;position:relative;--factor:1;outline-offset:-3px}
 .logo-track button img,.logo-track button::after{grid-area:1/1;width:calc(var(--mark-width)*var(--factor));height:calc(var(--mark-height)*var(--factor));max-width:84%;object-fit:contain;opacity:.83;filter:grayscale(1) contrast(1.24);transition:filter .34s,transform .35s,opacity .34s}
-.logo-track [data-client=asharq] img{clip-path:inset(0 0 1px)}
-.logo-track [data-client=tahakom] img{object-fit:cover;scale:2.17;transform-origin:center;clip-path:inset(22% 27% 25%)}
 .logo-track [data-client=khalijia]:after,.logo-track [data-client=meeting]:after{content:"";opacity:0;filter:none;background:center/contain no-repeat}
-.logo-track [data-client=khalijia]:after{background-image:url(logos/rotana-color.webp)}
-.logo-track [data-client=meeting]:after{background-image:url(logos/meeting-color.webp)}
-.logo-track button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1;transform:scale(1.08);filter:var(--original,none)}
-.logo-track [data-client=talabat]{--original:url(#talabat-ink)}
-.logo-track [data-client=forum]{--original:url(#forum-ink)}
-.logo-track [data-client=bikerz]{--original:url(#bikerz-ink)}
-.logo-track [data-client=elsewedy],.logo-track [data-client=wifaq]{--original:contrast(1.12) brightness(1.02)}
-.logo-track [data-client=lbc] img{clip-path:inset(9% 5.6% 8.9% 4.7%)}
-.logo-track [data-client=khalijia]::after{clip-path:inset(0 0 2.8%)}
+.logo-track [data-client=khalijia]:after{background-image:url(logos/rotana-color.png)}
+.logo-track [data-client=meeting]:after{background-image:url(logos/meeting-color.png)}
+.logo-track button:is([data-client=talabat],[data-client=forum],[data-client=bikerz]) img{filter:brightness(0)}
+.logo-track button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1;transform:scale(1.08);filter:none}
 .logo-track button:is([data-client=khalijia],[data-client=meeting]):is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:0}
 .logo-track button:is(:hover,:focus-visible,[aria-pressed=true]):after{opacity:1;transform:scale(1.08)}
 @media(hover:hover){.logo-track:hover{animation-play-state:paused}}
